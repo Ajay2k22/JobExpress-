@@ -1,0 +1,117 @@
+<style>
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafb;
+  }
+
+  .job-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .job-card:hover {
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  .job-card__button {
+    align-self: flex-start;
+    background-color: #1f8cd5fd;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.4rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: default;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .job-card__company {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.75rem;
+  }
+
+  .job-card__info {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .job-card__location,
+  .job-card__salary {
+    font-size: 0.95rem;
+    color: #374151;
+    margin-bottom: 0.75rem;
+  }
+
+  .job-card__skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .job-card__skill {
+    background-color: #e0e7ff;
+    color: #1f8cd5fd;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .job-card__detail-link {
+    margin-top: auto;
+    text-decoration: none;
+    color: #1f8cd5fd;
+    font-weight: 700;
+    font-size: 0.95rem;
+    align-self: flex-start;
+    transition: color 0.3s ease;
+  }
+
+  .job-card__detail-link:hover {
+    color: #312e81;
+  }
+</style>
+<div class="container">
+  <% jobs.forEach(job => { %>
+  <div class="job-card">
+    <button class="job-card__button">Actively hiring</button>
+    <h2 class="job-card__company"><%= job.companyName %></h2>
+    <p class="job-card__info">
+      <span><%= job.jobCategory %></span>
+      <span><%= job.jobDesignation %></span>
+    </p>
+    <p class="job-card__location"><%= job.jobLocation %></p>
+    <p class="job-card__salary"><%= job.salary %></p>
+    <div class="job-card__skills">
+      <% if (Array.isArray(job.skillsRequired)) { %> <%
+      job.skillsRequired.forEach(skill => { %>
+      <span class="job-card__skill"><%= skill %></span>
+      <% }) %> <% } %>
+    </div>
+    <a class="job-card__detail-link" href="jobs/<%= job.id %>">View Detail</a>
+  </div>
+  <% }) %>
+</div>

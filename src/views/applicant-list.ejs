@@ -1,0 +1,62 @@
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: Arial, sans-serif;
+  }
+
+  th,
+  td {
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  thead {
+    background-color: #007bff;
+    color: white;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  tbody tr:hover {
+    background-color: #e1f0ff;
+  }
+
+  a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Resume</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% applicants.forEach(item => { %>
+    <tr>
+      <td><%= item.applicantId %></td>
+      <td><%= item.name %></td>
+      <td><%= item.email %></td>
+      <td>
+        <% if (item.resumePath) { %>
+        <a href="<%= item.resumePath %>" target="_blank">View Resume</a>
+        <% } else { %> N/A <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>

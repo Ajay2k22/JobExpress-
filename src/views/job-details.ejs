@@ -1,0 +1,509 @@
+<style>
+  .job-details-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+  }
+
+  .job-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .job-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+  }
+
+  .job-header h1 span {
+    color: #1f8cd5fd;
+  }
+
+  .job-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 35px;
+    margin-bottom: 30px;
+  }
+
+  .company-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+  .company-logo {
+    width: 80px;
+    height: 80px;
+    background: #f0f8ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(31, 140, 213, 0.15);
+  }
+
+  .company-logo i {
+    font-size: 2.5rem;
+    color: #1f8cd5fd;
+  }
+
+  .company-info h2 {
+    font-size: 1.8rem;
+    margin: 0 0 5px 0;
+    color: #1a1a1a;
+  }
+
+  .company-info p {
+    margin: 0;
+    color: #666;
+  }
+
+  .job-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+
+  .meta-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(31, 140, 213, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+  }
+
+  .meta-icon i {
+    color: #1f8cd5fd;
+    font-size: 1.2rem;
+  }
+
+  .meta-content h3 {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #888;
+    font-weight: 500;
+  }
+
+  .meta-content p {
+    margin: 5px 0 0 0;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  .skills-container {
+    margin: 30px 0;
+  }
+
+  .skills-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .skill-pill {
+    padding: 10px 20px;
+    background: rgba(31, 140, 213, 0.1);
+    color: #1f8cd5fd;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+  }
+
+  .btn-primary {
+    background: #1f8cd5fd;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background: #0d7ac8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(31, 140, 213, 0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #1f8cd5fd;
+    color: #1f8cd5fd;
+    padding: 10px 23px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(31, 140, 213, 0.1);
+  }
+
+  .btn-danger {
+    background: #ff5c5c;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .btn-danger:hover {
+    background: #e04a4a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 92, 92, 0.3);
+  }
+
+  .applicants-info {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin: 20px 0;
+  }
+
+  .applicants-info i {
+    color: #1f8cd5fd;
+    font-size: 1.5rem;
+    margin-right: 15px;
+  }
+
+  .applicants-info span {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .job-posted {
+    text-align: right;
+    color: #888;
+    font-style: italic;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .job-header h1 {
+      font-size: 2rem;
+    }
+
+    .job-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+      flex-direction: column;
+    }
+
+    .action-buttons button,
+    .action-buttons a {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+<div class="job-details-wrapper">
+  <div class="job-header">
+    <h1>
+      <span><%= job.jobDesignation %></span> Opportunity in
+      <span><%= job.jobLocation %></span> at
+      <span><%= job.companyName %></span>
+    </h1>
+  </div>
+
+  <div class="job-card">
+    <div class="company-header">
+      <div class="company-logo">
+        <i class="fas fa-building"></i>
+      </div>
+      <div class="company-info">
+        <h2><%= job.companyName %></h2>
+        <p><%= job.companyDesc %></p>
+      </div>
+    </div>
+
+    <div class="job-meta">
+      <div class="meta-item">
+        <div class="meta-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <div class="meta-content">
+          <h3>JOB CATEGORY</h3>
+          <p><%= job.jobCategory %></p>
+        </div>
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="meta-content">
+          <h3>LOCATION</h3>
+          <p><%= job.jobLocation %></p>
+        </div>
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-icon">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="meta-content">
+          <h3>SALARY</h3>
+          <p><%= job.salary %></p>
+        </div>
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="meta-content">
+          <h3>APPLY BY</h3>
+          <p><%= job.applyBy %></p>
+        </div>
+      </div>
+
+      <div class="meta-item">
+        <div class="meta-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="meta-content">
+          <h3>OPEN POSITIONS</h3>
+          <p><%= job.numberOfOpening %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="applicants-info">
+      <i class="fas fa-user-friends"></i>
+      <p>
+        Applicants
+        <span>
+          <% if(locals.userEmail){ %>
+          <a href="/jobs/<%= job.id %>/applicants">
+            <%= job.applicants.length %>
+          </a>
+          <% }else{ %>
+          <span href="/jobs/<%= job.id %>/applicants">
+            <%= job.applicants.length %>
+          </span>
+          <% } %>
+        </span>
+      </p>
+    </div>
+
+    <div class="skills-container">
+      <h3 class="skills-title">REQUIRED SKILLS</h3>
+      <div class="skills-list">
+        <% job.skillsRequired.forEach(skill =>{ %>
+        <div class="skill-pill"><%= skill %></div>
+
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#emailModal"
+      >
+        <i class="fas fa-paper-plane me-2"></i>Apply Now
+      </button>
+      <% if(locals.userEmail){ %>
+      <a class="btn btn-outline" href="/jobs/<%= job.id %>/update">
+        <i class="fas fa-edit me-2"></i>Edit Job
+      </a>
+
+      <button
+        type="button"
+        class="btn btn-danger"
+        onclick="deleteProduct('<%= job.id%>')"
+      >
+        <i class="fas fa-trash me-2"></i>Delete Job
+      </button>
+      <% } %>
+    </div>
+
+    <p class="job-posted">Posted on: July 15, 2023</p>
+  </div>
+
+  <!-- <div class="jobDetailsContainer">
+  <h1>
+    <span><%= job.jobDesignation %></span> Opportunity in
+    <span><%= job.jobLocation %></span> at
+    <span><%= job.companyName %></span>
+  </h1>
+  <div class="jobDetail">
+    <h2><%= job.companyName %></h2>
+    <p>
+      <span><%= job.jobCategory %></span><span><%= job.jobDesignation %></span>
+    </p>
+    <p><%= job.jobLocation %></p>
+    <p><%= job.salary %></p>
+    <p>Apply by <%= job.applyBy %></p>
+    <p>Number of Openings <%= job.numberOfOpening %></p>
+    <% if(locals.userEmail){ %>
+    <a href="/jobs/<%= job.id %>/applicants"
+      >Applicants <%= job.applicants.length %></a
+    >
+    <% }else{ %>
+    <p>Applicants <%= job.applicants.length %></p>
+
+    <% } %>
+
+    <div class="skills"><%= job.skillsRequired.join(' ') %></div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-bs-toggle="modal"
+      data-bs-target="#emailModal"
+    >
+      Apply Now
+    </button>
+    <% if(locals.userEmail){ %>
+
+    <a type="button" class="btn btn-primary" href="/jobs/<%= job.id %>/update">
+      Edit</a
+    >
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      onclick="deleteProduct('<%= job.id%>')"
+    >
+      Delete
+    </button>
+    <% } %>
+    <p><%= job.jobPosted %></p>
+  </div>
+</div> -->
+
+  <div
+    class="modal fade"
+    id="emailModal"
+    tabindex="-1"
+    aria-labelledby="emailModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title w-100 text-center" id="emailModalLabel">
+            Applying to <%= job.companyName %>
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <form
+            id="applyForm"
+            action="/jobs/<%= job.id %>/applicants"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                name="name"
+                placeholder="Enter your Name"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                placeholder="Enter your Email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="contact" class="form-label">Contact</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="contact"
+                name="contact"
+                placeholder="Enter your Contact"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="resume" class="form-label">Resume</label>
+              <input
+                type="file"
+                class="form-control"
+                id="resumePath"
+                name="resumePath"
+                placeholder="Enter your Resume Path"
+                accept=".pdf"
+              />
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button type="submit" class="btn btn-primary" form="applyForm">
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

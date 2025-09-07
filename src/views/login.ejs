@@ -1,0 +1,289 @@
+<style>
+  .login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f9ff 0%, #e6f0ff 100%);
+    padding: 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .login-header {
+    background: #1f8cd5fd;
+    color: white;
+    padding: 30px;
+    text-align: center;
+  }
+
+  .login-header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 2.2rem;
+  }
+
+  .login-header p {
+    margin: 10px 0 0 0;
+    opacity: 0.9;
+  }
+
+  .login-form {
+    padding: 30px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .form-control {
+    padding: 14px 16px 14px 45px;
+    border-radius: 10px;
+    border: 2px solid #e1e5eb;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #1f8cd5fd;
+    box-shadow: 0 0 0 3px rgba(31, 140, 213, 0.2);
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 15px;
+    top: 14px;
+    color: #9aa3ab;
+    font-size: 1.1rem;
+  }
+
+  .btn-login {
+    background: #1f8cd5fd;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(31, 140, 213, 0.3);
+  }
+
+  .btn-login:hover {
+    background: #0d7ac8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(31, 140, 213, 0.4);
+  }
+
+  .btn-login:active {
+    transform: translateY(0);
+  }
+
+  .alert-danger {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 24px;
+    color: #6c757d;
+  }
+
+  .login-footer a {
+    color: #1f8cd5fd;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .login-footer a:hover {
+    color: #0d7ac8;
+    text-decoration: underline;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 24px 0;
+    color: #6c757d;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #e1e5eb;
+  }
+
+  .divider span {
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+
+  .social-login {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border: 1px solid #e1e5eb;
+    color: #4a5568;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+  }
+
+  .social-btn:hover {
+    background: #edf2f7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  @media (max-width: 576px) {
+    .login-container {
+      border-radius: 12px;
+    }
+
+    .login-header {
+      padding: 24px;
+    }
+
+    .login-form {
+      padding: 24px;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue to your account</p>
+    </div>
+
+    <div class="login-form">
+      <!-- Error message display (from your template) -->
+      <div class="alert alert-danger" role="alert" style="display: none">
+        Invalid email or password. Please try again.
+      </div>
+      <%if(errorMessage){%>
+        <div class="alert alert-danger" role="alert"><%= errorMessage%></div>
+        <%}%>
+
+      <form action="/login" method="post">
+        <div class="input-group">
+          <i class="fas fa-envelope input-icon"></i>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock input-icon"></i>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe" />
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+          <a
+            href="/forgot-password"
+            style="color: #1f8cd5fd; text-decoration: none"
+            >Forgot password?</a
+          >
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+
+        <div class="divider"><span>Or continue with</span></div>
+
+        <div class="social-login">
+          <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </form>
+
+      <div class="login-footer">
+        <p>Don't have an account? <a href="/register">Register here</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="loginContainer">
+  <h1 class="mt-5 mb-4">Login</h1>
+
+  <%if(errorMessage){%>
+  <div class="alert alert-danger" role="alert"><%= errorMessage%></div>
+  <%}%>
+  <form action="/login" method="post">
+    <div class="mb-3">
+      <label for="email" class="form-label">Email Address</label>
+      <input
+        type="email"
+        class="form-control"
+        id="email"
+        name="email"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label class="form-check-label" for="password">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        name="password"
+        required
+      />
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+    <p>Already have an account ? <a href="/register">Register here</a></p>
+  </form>
+</div> -->

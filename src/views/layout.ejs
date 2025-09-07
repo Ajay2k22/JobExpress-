@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="/css/global.css" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/main.js"></script>
+    <title>Job Express!</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="header">
+      <a href="/home" class="logo">
+        <i class="fas fa-briefcase"></i>
+        <span>JobExpress!</span>
+      </a>
+      <nav class="nav" id="nav">
+        <% if(locals.name){ %>
+        <a href="#">Hi, <%= locals.name %></a>
+        <% } %>
+        <a href="/home" class="active">Home</a>
+        <a href="/jobs">Jobs</a>
+
+        <!-- <a href="#"> <%= locals.name %></a> -->
+        <!-- <% if (!locals.userEmail) { %>
+        <a href="/">Login</a>
+        <a href="/register">Register</a>
+        <% }else {%>
+        <a href="/postJob">New Post</a>
+        <a href="/logout">Logout</a>
+        <% } %> -->
+        <% if (locals.userEmail) { %>
+        <a href="/postJob">New Post</a>
+        <a href="/logout">Logout</a>
+        <% } %>
+        <input
+          type="search"
+          class="search"
+          placeholder="Search"
+          aria-label="Search"
+          id="search"
+          name="search"
+        />
+
+        <button type="button" class="searchBtn" onclick="onSearch()">
+          Search
+        </button>
+      </nav>
+    </header>
+
+    <!-- <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/home">Job Express!</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="/jobs">Jobs</a>
+            </li>
+            <li class="nav-item dropdown">
+              <% if(locals.name){ %>
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <%= locals.name %>
+              </a>
+              <% }else{ %>
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Recruiter
+              </a>
+              <% } %>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="/postJob"> Post New Job </a>
+                </li>
+              </ul>
+            </li>
+            <% if (locals.userEmail) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">Logout</a>
+            </li>
+            <% } else { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/register">Register</a>
+            </li>
+            <% } %>
+          </ul>
+
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            aria-label="Search"
+            id="search"
+            name="search"
+          />
+
+          <button type="button" class="btn btn-search" onclick="onSearch()">
+            Delete
+          </button>
+        </div>
+      </div>
+    </nav> -->
+    <div><%-body%></div>
+  </body>
+</html>
